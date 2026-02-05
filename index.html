@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student PC Guide — GPU & CPU</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: linear-gradient(135deg,#020617,#0f172a); color: #e5e7eb; }
+    header { background: radial-gradient(circle at top, #020617, #020617 60%, #020617); padding: 28px 20px; text-align: center; border-bottom: 1px solid #1e293b; }
+    header h1 { margin: 0; color: #38bdf8; font-size: 34px; }
+    header p { color: #94a3b8; margin-top: 6px; }
+    .container { padding: 22px; max-width: 1200px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 18px; }
+    .card { background: rgba(2,6,23,0.9); border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); border: 1px solid #1e293b; }
+    h2 { color: #38bdf8; margin-top: 0; }
+    label { color:#cbd5f5; }
+    select, input { padding: 12px; border-radius: 10px; border: 1px solid #1e293b; margin: 6px 0 12px; width: 100%; background:#020617; color:#e5e7eb; }
+    button.primary { padding:12px 18px;border:none;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#22d3ee); color:#020617;font-weight:800; cursor:pointer; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; margin-right:6px; background:#020617; border:1px solid #1e293b; color:#93c5fd; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid #1e293b; padding: 10px; text-align: center; }
+    th { background: #020617; color: #38bdf8; position: sticky; top: 0; }
+    .tag { padding: 4px 8px; border-radius: 8px; font-size: 12px; display:inline-block; }
+    .good { background: #14532d; }
+    .ok { background: #713f12; }
+    .bad { background: #7f1d1d; }
+    .price { color:#a7f3d0; font-weight:700; }
+    .muted { color:#94a3b8; }
+    footer { text-align: center; padding: 18px; font-size: 13px; color: #94a3b8; border-top:1px solid #1e293b; }
+    .highlight { background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(34,211,238,0.08)); border:1px dashed #38bdf8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student PC Guide</h1>
+    <p>Simple GPU & Processor comparisons for Indian students — prices, use-cases, and honest advice.</p>
+    <div style="margin-top:10px;">
+      <span class="pill">Gaming</span><span class="pill">Editing</span><span class="pill">AI/ML</span><span class="pill">College</span><span class="pill">Budget</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Recommendation Tool -->
+    <div class="card highlight">
+      <h2>Quick Recommendation</h2>
+      <div class="grid">
+        <div>
+          <label>Use Case</label>
+          <select id="useCase">
+            <option value="">Select</option>
+            <option value="gaming">Gaming</option>
+            <option value="editing">Video Editing</option>
+            <option value="design">Graphic Design</option>
+            <option value="ai">AI / ML</option>
+            <option value="college">College Projects</option>
+          </select>
+        </div>
+        <div>
+          <label>Budget (₹)</label>
+          <select id="budget">
+            <option value="">Select</option>
+            <option value="15000">Under 15k</option>
+            <option value="25000">Under 25k</option>
+            <option value="40000">Under 40k</option>
+            <option value="60000">Under 60k</option>
+          </select>
+        </div>
+        <div>
+          <label>PC Type</label>
+          <select id="pcType">
+            <option value="desktop">Desktop</option>
+            <option value="laptop">Laptop</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary" onclick="recommend()">Get Recommendation</button>
+      <p id="result" style="margin-top:14px;font-size:18px;"></p>
+      <p class="muted">* Prices are rough Indian street/online ranges. Performance varies by brand & cooling.</p>
+    </div>
+
+    <!-- GPU Table -->
+    <div class="card">
+      <h2>Popular GPUs (with Price Range)</h2>
+      <div style="overflow-x:auto;">
+      <table>
+        <tr>
+          <th>GPU</th>
+          <th>Price (₹)</th>
+          <th>1080p Gaming</th>
+          <th>Video Editing</th>
+          <th>AI / ML</th>
+          <th>Best For</th>
+        </tr>
+        <tr>
+          <td>GTX 1650</td>
+          <td class="price">10k – 15k (used/new)</td>
+          <td><span class="ok tag">Medium</span></td>
+          <td><span class="bad tag">Low</span></td>
+          <td><span class="bad tag">No</span></td>
+          <td>Basic gaming, old PCs</td>
+        </tr>
+        <tr>
+          <td>GTX 1660 Super</td>
+          <td class="price">18k – 25k (used)</td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="ok tag">Medium</span></td>
+          <td><span class="bad tag">No</span></td>
+          <td>Budget 1080p gaming</td>
+        </tr>
+        <tr>
+          <td>RTX 3050</td>
+          <td class="price">22k – 30k</td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="ok tag">Basic</span></td>
+          <td>Editing + light AI</td>
+        </tr>
+        <tr>
+          <td>RTX 3060 (12GB)</td>
+          <td class="price">28k – 40k</td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td>Creators, ML students</td>
+        </tr>
+        <tr>
+          <td>RTX 4060</td>
+          <td class="price">30k – 45k</td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td>Future-proof builds</td>
+        </tr>
+        <tr>
+          <td>RX 6600 (AMD)</td>
+          <td class="price">18k – 25k</td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="ok tag">Medium</span></td>
+          <td><span class="bad tag">No</span></td>
+          <td>Value 1080p gaming</td>
+        </tr>
+      </table>
+      </div>
+    </div>
+
+    <!-- CPU Section -->
+    <div class="card">
+      <h2>Popular Processors (Intel & AMD Ryzen)</h2>
+      <div style="overflow-x:auto;">
+      <table>
+        <tr>
+          <th>CPU</th>
+          <th>Price (₹)</th>
+          <th>Gaming</th>
+          <th>Editing</th>
+          <th>AI / Heavy Tasks</th>
+          <th>Best For</th>
+        </tr>
+        <tr>
+          <td>Intel i3 10100 / 12100</td>
+          <td class="price">6k – 9k</td>
+          <td><span class="ok tag">Good</span></td>
+          <td><span class="bad tag">Low</span></td>
+          <td><span class="bad tag">No</span></td>
+          <td>Budget builds, daily use</td>
+        </tr>
+        <tr>
+          <td>Intel i5 10400 / 12400</td>
+          <td class="price">10k – 16k</td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="ok tag">Basic</span></td>
+          <td>Gaming + editing balance</td>
+        </tr>
+        <tr>
+          <td>Intel i7 10700 / 12700</td>
+          <td class="price">20k – 30k</td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td>Heavy multitasking</td>
+        </tr>
+        <tr>
+          <td>Ryzen 3 3100 / 4100</td>
+          <td class="price">6k – 9k</td>
+          <td><span class="ok tag">Good</span></td>
+          <td><span class="bad tag">Low</span></td>
+          <td><span class="bad tag">No</span></td>
+          <td>Budget AMD builds</td>
+        </tr>
+        <tr>
+          <td>Ryzen 5 3600 / 5600</td>
+          <td class="price">10k – 18k</td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td><span class="ok tag">Basic</span></td>
+          <td>Best value all-rounder</td>
+        </tr>
+        <tr>
+          <td>Ryzen 7 3700X / 5800X</td>
+          <td class="price">20k – 30k</td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Very Good</span></td>
+          <td><span class="good tag">Good</span></td>
+          <td>Content creation</td>
+        </tr>
+      </table>
+      </div>
+    </div>
+
+    <!-- Laptop vs Desktop -->
+    <div class="card">
+      <h2>Laptop vs Desktop (Important)</h2>
+      <ul>
+        <li>⚠️ Laptop GPUs are weaker than desktop GPUs with same name.</li>
+        <li>RTX 3050 Laptop ≠ RTX 3050 Desktop.</li>
+        <li>Always check laptop wattage (TGP) for real performance.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    Made for students • Prices are approximate • Simple PC Guide MVP
+  </footer>
+
+  <script>
+    function recommend() {
+      const use = document.getElementById('useCase').value;
+      const budget = document.getElementById('budget').value;
+      const pcType = document.getElementById('pcType').value;
+      let text = "";
+
+      if (!use || !budget) {
+        text = "Please select use case and budget.";
+      } else if (budget == "15000") {
+        text = "GPU: GTX 1650 / RX 6400 (used) | CPU: i3 / Ryzen 3 — Only for basic gaming & college work.";
+      } else if (budget == "25000") {
+        text = "GPU: GTX 1660 Super or RX 6600 | CPU: i5 / Ryzen 5 — Best value for 1080p.";
+      } else if (budget == "40000") {
+        text = "GPU: RTX 3050 / RTX 3060 | CPU: i5 / Ryzen 5 — Good for editing & light AI.";
+      } else if (budget == "60000") {
+        text = "GPU: RTX 4060 / RTX 3060 Ti | CPU: i7 / Ryzen 7 — Future-proof for gaming + AI.";
+      }
+
+      if (pcType === "laptop") text += " (Laptop versions will be slower than desktop.)";
+      if (use === "ai") text += " Suitable for ML projects.";
+      if (use === "editing") text += " Good for Premiere Pro & DaVinci Resolve.";
+      if (use === "college") text += " More than enough for student projects.";
+
+      document.getElementById('result').innerText = text;
+    }
+  </script>
+</body>
+</html>
